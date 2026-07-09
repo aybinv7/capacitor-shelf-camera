@@ -238,8 +238,33 @@ class CameraController(
                 object : ImageCapture.OnImageCapturedCallback() {
                     override fun onCaptureSuccess(image: ImageProxy) {
                         try {
-                            val bitmap = image.toBitmap()
+                            val rotationDegrees = image.imageInfo.rotationDegrees
+                            val decoded = image.toBitmap()
                             image.close()
+
+                            // CameraX decodes the capture buffer in sensor orientation;
+                            // toBitmap() ignores imageInfo.rotationDegrees while the preview
+                            // auto-rotates. Apply it here so crop, stitch and ghost-overlay
+                            // frames are all upright.
+                            val bitmap =
+                                    if (rotationDegrees != 0) {
+                                        val matrix =
+                                                android.graphics.Matrix().apply {
+                                                    postRotate(rotationDegrees.toFloat())
+                                                }
+                                        android.graphics.Bitmap.createBitmap(
+                                                        decoded,
+                                                        0,
+                                                        0,
+                                                        decoded.width,
+                                                        decoded.height,
+                                                        matrix,
+                                                        true,
+                                                )
+                                                .also { if (it !== decoded) decoded.recycle() }
+                                    } else {
+                                        decoded
+                                    }
 
                             val rgbaMat = Mat()
                             org.opencv.android.Utils.bitmapToMat(bitmap, rgbaMat)
