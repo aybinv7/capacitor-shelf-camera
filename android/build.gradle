@@ -64,8 +64,12 @@ android {
     }
 }
 
-kotlin {
-    jvmToolchain(17)
+// Target 17 without pinning a JDK 17 toolchain: host apps build with whatever JDK runs Gradle.
+// Task-level compilerOptions works on Kotlin Gradle Plugin 1.8+ and 2.x alike.
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 repositories {
