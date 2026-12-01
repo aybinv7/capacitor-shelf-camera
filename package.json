@@ -1,6 +1,6 @@
 {
   "name": "capacitor-shelf-camera",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Coached panoramic shelf capture plugin with CameraX, OpenCV stitching, and per-frame coaching signals",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -16,13 +16,14 @@
     "CapacitorShelfCamera.podspec"
   ],
   "author": "Efficy",
+  "packageManager": "pnpm@12.25.1",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/efficy/capacitor-shelf-camera.git"
+    "url": "git+https://github.com/aybinv7/capacitor-shelf-camera.git"
   },
   "bugs": {
-    "url": "https://github.com/efficy/capacitor-shelf-camera/issues"
+    "url": "https://github.com/aybinv7/capacitor-shelf-camera/issues"
   },
   "keywords": [
     "capacitor",

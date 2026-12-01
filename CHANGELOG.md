@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.8] — 2026-12-01
+
+### Changed
+
+- **Android build** — Kotlin now targets JVM 17 through `compilerOptions.jvmTarget` instead of `jvmToolchain(17)`. Host apps no longer need a JDK 17 installed next to the JDK that runs Gradle (a JDK 21-only CI failed with "Cannot find a Java installation matching languageVersion=17"). The bytecode level is unchanged.
+- **Android build defaults** — When the host app does not set them, the plugin now falls back to the Capacitor 8 values: compileSdk/targetSdk 36, Android Gradle Plugin 8.13.0, Kotlin 2.2.20 (were 34, 8.5.2 and 1.9.25, which could not compile against `@capacitor/android` 8). Host apps that set these, as Capacitor apps do, are unaffected.
+- **Package metadata** — `repository` and `bugs` point to `aybinv7/capacitor-shelf-camera`.
+
 ## [1.0.0] — 2026-04-16
 
 ### Added
