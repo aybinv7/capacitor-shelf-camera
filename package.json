@@ -16,6 +16,7 @@
     "CapacitorShelfCamera.podspec"
   ],
   "author": "Efficy",
+  "packageManager": "pnpm@12.25.1",
   "license": "MIT",
   "repository": {
     "type": "git",
